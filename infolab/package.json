@@ -1,0 +1,23 @@
+{
+  "name": "infolab",
+  "version": "2.0.0",
+  "description": "InfoLab — Informatika va AT fani uchun o'quv portali (o'qituvchi + o'quvchi), Node.js + SQLite",
+  "main": "server.js",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --no-warnings server.js",
+    "dev": "node --no-warnings --watch server.js",
+    "test": "node --no-warnings --test test/*.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^5.3.0",
+    "helmet": "^8.3.0",
+    "mammoth": "^1.13.0",
+    "multer": "^2.5.0",
+    "sanitize-html": "^2.18.2"
+  }
+}

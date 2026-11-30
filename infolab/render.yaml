@@ -1,0 +1,23 @@
+# Render Blueprint: New → Blueprint → shu repozitoriyni tanlang → Apply
+services:
+  - type: web
+    name: infolab
+    runtime: node
+    plan: starter            # doimiy disk faqat pullik tarifda ishlaydi
+    region: frankfurt        # O'zbekistonga eng yaqin Render hududi
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: DATA_DIR
+        value: /var/data
+      - key: SETUP_TOKEN
+        generateValue: true  # Render o'zi tasodifiy maxfiy kod yaratadi
+    disk:
+      name: infolab-data
+      mountPath: /var/data
+      sizeGB: 1
